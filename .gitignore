@@ -1,0 +1,18 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Generated dependencies and build output
+**/node_modules/
+**/dist/
+.vercel/
+
+# Local backup and editor files
+frontend-backup-*/
+*.log
+.DS_Store
+Thumbs.db

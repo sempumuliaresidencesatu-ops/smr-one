@@ -1,0 +1,30 @@
+.smr-map-page { min-width: 0; }
+.smr-map-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; }
+.smr-map-eyebrow { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #2563eb; font-size: 11px; font-weight: 750; letter-spacing: .1em; }
+.smr-map-count { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dbeafe; border-radius: 999px; background: #eff6ff; padding: 8px 12px; color: #1d4ed8; font-size: 12px; font-weight: 700; }
+.smr-map-count span { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px #10b98120; }
+.smr-map-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(270px, .8fr); gap: 18px; align-items: stretch; }
+.smr-map-frame, .smr-map-side { overflow: hidden; border: 1px solid #e2e8f0; border-radius: 17px; background: #fff; box-shadow: 0 3px 9px #0f172a0a; }
+.smr-map-frame { position: relative; min-height: 550px; }
+.smr-map-canvas { position: absolute; inset: 0; min-height: 550px; background: #e2e8f0; }
+.smr-map-canvas.leaflet-container { font-family: inherit; z-index: 0; }
+.smr-map-marker-shell { border: 0 !important; background: transparent !important; }
+.smr-map-marker { display: grid; width: 34px; height: 34px; place-items: center; border: 3px solid white; border-radius: 50% 50% 50% 7px; background: #2563eb; color: white; font-size: 12px; font-weight: 800; box-shadow: 0 4px 12px #0f172a55; transform: rotate(-45deg); animation: smr-marker-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.smr-map-marker b { transform: rotate(45deg); font: inherit; }.smr-map-marker.reference { background: #64748b; font-size: 10px; }.smr-map-marker.kavling { background: #2563eb; }
+@keyframes smr-marker-in { from { opacity: .3; scale: .4; } to { opacity: 1; scale: 1; } }
+.smr-map-overlay { position: absolute; z-index: 500; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 7px; border: 1px solid #ffffffb3; border-radius: 9px; background: #fffF; padding: 8px 10px; color: #475569; font-size: 10px; box-shadow: 0 2px 8px #0f172a12; }
+.smr-map-side { display: flex; min-height: 550px; flex-direction: column; padding: 18px; }
+.smr-map-side-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid #eef2f7; padding-bottom: 13px; color: #2563eb; }
+.smr-map-side-heading h2 { color: #0f172a; font-size: 15px; font-weight: 750; }.smr-map-side-heading p { margin-top: 4px; color: #64748b; font-size: 11px; }
+.smr-map-point-list { display: grid; gap: 5px; overflow-y: auto; padding: 10px 0; }
+.smr-map-point { display: flex; width: 100%; align-items: center; gap: 10px; border: 1px solid transparent; border-radius: 11px; background: transparent; padding: 9px 7px; text-align: left; transition: border .18s, background .18s, transform .18s; }
+.smr-map-point:hover { transform: translateX(2px); border-color: #dbeafe; background: #f8fbff; }
+.smr-map-point-number { display: grid; width: 30px; height: 30px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 800; }.smr-map-point-number.reference { background: #f1f5f9; color: #64748b; }.smr-map-point-number.kavling { background: #dbeafe; color: #1d4ed8; }
+.smr-map-point-copy { display: grid; min-width: 0; gap: 3px; }.smr-map-point-copy strong { color: #334155; font-size: 11px; }.smr-map-point-copy small { color: #94a3b8; font-size: 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.smr-map-point-arrow { margin-left: auto; flex: 0 0 auto; color: #94a3b8; }
+.smr-map-note { margin-top: auto; border-top: 1px solid #eef2f7; padding-top: 12px; color: #94a3b8; font-size: 10px; line-height: 1.5; }
+@media (max-width: 900px) { .smr-map-layout { grid-template-columns: 1fr; }.smr-map-frame, .smr-map-canvas { min-height: 430px; }.smr-map-side { min-height: 0; }.smr-map-point-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .smr-map-frame, .smr-map-canvas { min-height: 360px; }.smr-map-point-list { grid-template-columns: 1fr; }.smr-map-point-copy small { font-size: 10px; } }
+
+
+

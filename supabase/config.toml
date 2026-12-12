@@ -1,0 +1,4 @@
+project_id = "vwxaimkdyvgqrmkvnore"
+
+[functions.send-monthly-wa-reminders]
+verify_jwt = false
