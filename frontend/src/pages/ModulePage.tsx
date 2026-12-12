@@ -158,7 +158,7 @@ function FormField({ field, row, relations }: { field: Field; row: Row | null; r
   return <label className="block text-sm font-medium text-slate-700">{field.label}
     {field.type === 'textarea' ? <textarea name={field.name} defaultValue={String(value ?? '')} rows={3} required={field.required} className={common} />
       : field.type === 'select' ? <select name={field.name} defaultValue={String(value ?? '')} required={field.required} className={common}><option value="">Pilih {field.label.toLocaleLowerCase('id-ID')}</option>{(field.options ?? (field.relation ? relations[field.relation]?.map((item) => item.id) : []) ?? []).map((option) => {
-        const item = typeof option === 'string' && field.relation ? relations[field.relation]?.find((r) => String(r.id) === option) : undefined
+        const item = field.relation ? relations[field.relation]?.find((r) => String(r.id) === String(option)) : undefined
         const label = item ? String(item.full_name ?? item.kode_kavling ?? item.nama ?? (item.periode ? `${item.periode} · ${item.id.slice(0, 6)}` : item.id)) : String(option)
         const optionValue = item ? String(item.id) : String(option)
         return <option key={optionValue} value={optionValue}>{label}</option>
